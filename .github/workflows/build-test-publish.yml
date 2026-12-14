@@ -50,7 +50,7 @@ jobs:
     - name: NuGet login (Trusted Publishing)
       id: nuget_login
       if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
-      uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
+      uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
       with:
         user: andrewpoole
 
