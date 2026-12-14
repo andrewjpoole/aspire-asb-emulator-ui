@@ -331,6 +331,10 @@ public static class AsbEmulatorUiResourceExtensions
                 return;
             }
 
+            // The path is supplied by the AppHost author (trusted build-time input); normalise it
+            // so '..' segments are resolved before the file is checked and read.
+            settingsFilePath = Path.GetFullPath(settingsFilePath);
+
             if (!File.Exists(settingsFilePath))
             {
                 context.Logger.LogError("Settings file not found at path: {SettingsFilePath}", settingsFilePath);
